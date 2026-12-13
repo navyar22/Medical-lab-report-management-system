@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automated UI-Tested Medical Lab Report Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Medical Lab Report Management Portal</h1>
+        <p class="subtitle">Automated UI-Tested Diagnostic Portal &amp; Turnaround Metrics (VS Code &bull; Git &bull; Docker Desktop &bull; Selenium)</p>
+      </div>
+      <span class="badge-live">Docker + Selenium Verified</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Summary Cards -->
+    <section class="kpi-grid" aria-label="Summary Metrics">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Lab Samples</span>
+        <strong class="kpi-value" id="kpiTotal">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Pending Reports</span>
+        <strong class="kpi-value warn" id="kpiPending">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Verified / Delivered</span>
+        <strong class="kpi-value ok" id="kpiCompleted">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Avg Turnaround Time</span>
+        <strong class="kpi-value" id="kpiTurnaround">0 hrs</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Selenium UI Pass Rate</span>
+        <strong class="kpi-value ok" id="kpiSelenium">100%</strong>
+      </div>
+    </section>
+
+    <!-- Graphs Section -->
+    <section class="charts-grid">
+      <div class="panel">
+        <h2>Diagnostic Tests by Category</h2>
+        <p class="panel-note">Live count of patient samples across lab departments</p>
+        <div class="chart-wrap">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Report Status &amp; Turnaround Overview</h2>
+        <p class="panel-note">Breakdown of Pending, Verified, and Delivered reports</p>
+        <div class="chart-wrap">
+          <canvas id="statusChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add New Report + Filter Controls -->
+    <section class="panel">
+      <div class="section-header">
+        <div>
+          <h2>Medical Lab Reports Log</h2>
+          <p class="panel-note">Add new diagnostic samples or filter records by category and status</p>
+        </div>
+        <div class="filters">
+          <select id="filterCategory" aria-label="Filter by Test Category">
+            <option value="ALL">All Categories</option>
+            <option value="CBC">CBC</option>
+            <option value="Lipid Panel">Lipid Panel</option>
+            <option value="Blood Sugar">Blood Sugar</option>
+            <option value="Thyroid">Thyroid</option>
+          </select>
+          <select id="filterStatus" aria-label="Filter by Report Status">
+            <option value="ALL">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Verified">Verified</option>
+            <option value="Delivered">Delivered</option>
+          </select>
+        </div>
+      </div>
+
+      <form id="addReportForm" class="add-form">
+        <input type="text" id="sampleId" placeholder="Sample ID (e.g., LAB-109)" required />
+        <input type="text" id="patientName" placeholder="Patient Name" required />
+        <select id="testCategory" required>
+          <option value="CBC">CBC</option>
+          <option value="Lipid Panel">Lipid Panel</option>
+          <option value="Blood Sugar">Blood Sugar</option>
+          <option value="Thyroid">Thyroid</option>
+        </select>
+        <input type="number" id="turnaroundHrs" placeholder="Turnaround (hrs)" min="1" max="72" value="4" required />
+        <select id="reportStatus" required>
+          <option value="Pending">Pending</option>
+          <option value="Verified">Verified</option>
+          <option value="Delivered">Delivered</option>
+        </select>
+        <button type="submit" id="addReportBtn">+ Add Report</button>
+      </form>
+
+      <div class="table-wrap">
+        <table id="reportsTable">
+          <thead>
+            <tr>
+              <th>Sample ID</th>
+              <th>Patient Name</th>
+              <th>Test Category</th>
+              <th>Turnaround (hrs)</th>
+              <th>Report Status</th>
+              <th>UI Check</th>
+            </tr>
+          </thead>
+          <tbody id="reportsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Selenium Automated UI Verification Table -->
+    <section class="panel">
+      <div class="section-header">
+        <div>
+          <h2>Selenium Automated UI Test Execution Log</h2>
+          <p class="panel-note">Browser verification results executed inside Docker Desktop headless Chrome</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="seleniumTable">
+          <thead>
+            <tr>
+              <th>Test Case ID</th>
+              <th>UI Workflow Verified</th>
+              <th>Browser Environment</th>
+              <th>Execution Time</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody id="seleniumTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

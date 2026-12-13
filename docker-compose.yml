@@ -1,0 +1,23 @@
+services:
+  lab-portal:
+    build: ./frontend
+    container_name: medical-lab-frontend
+    ports:
+      - "8080:80"
+
+  selenium-chrome:
+    image: selenium/standalone-chrome:latest
+    container_name: medical-lab-chrome
+    shm_size: 2g
+    ports:
+      - "4444:4444"
+
+  ui-tests:
+    build: ./selenium-tests
+    container_name: medical-lab-selenium-tests
+    environment:
+      - APP_URL=http://lab-portal
+      - SELENIUM_URL=http://selenium-chrome:4444/wd/hub
+    depends_on:
+      - lab-portal
+      - selenium-chrome
